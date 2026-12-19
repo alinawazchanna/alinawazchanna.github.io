@@ -1,0 +1,22 @@
+*{box-sizing:border-box;margin:0;font-family:Arial,Helvetica,sans-serif}body{background:#f6f6f6;color:#111}
+header{background:#facc15;padding:14px 5%;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0002}
+.logo{font-size:34px;font-weight:900;font-style:italic;color:#000;text-decoration:none}.logo b{background:#000;color:#fff;border-radius:10px;padding:1px 8px;font-size:24px}
+.search{flex:1;min-width:200px;padding:12px 16px;border:2px solid #000;border-radius:30px;font-size:16px}
+nav{background:#111;padding:10px 5%;display:flex;gap:18px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-weight:bold}nav a:hover{color:#facc15}
+main{max-width:1150px;margin:auto;padding:24px 16px}.hero{background:#111;color:#fff;border-radius:20px;padding:34px;text-align:center}
+.hero h1{font-size:38px}.hero span{color:#facc15}.hero p{margin-top:10px;color:#ddd}
+h2{margin:28px 0 14px;font-size:26px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:16px;text-decoration:none;color:#111;box-shadow:0 2px 8px #0001;transition:.2s}.card:hover{transform:translateY(-3px)}
+.phone{height:170px;border-radius:26px;margin:0 auto 14px;width:92px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;border:5px solid #222}
+.card h3{font-size:17px}.price{font-size:22px;font-weight:900;margin:8px 0}.card p{color:#555;font-size:14px}
+.pta{display:inline-block;background:#dcfce7;color:#166534;font-size:12px;font-weight:bold;padding:3px 9px;border-radius:20px;margin-top:9px}
+.bands{display:flex;gap:12px;flex-wrap:wrap}.bands a{background:#facc15;color:#000;font-weight:900;padding:14px 20px;border-radius:14px;text-decoration:none}
+footer{background:#111;color:#ccc;text-align:center;padding:28px;margin-top:40px}footer b{color:#facc15}
+.detail{display:grid;grid-template-columns:300px 1fr;gap:28px;background:#fff;border-radius:20px;padding:28px}
+.bigphone{height:420px;border-radius:38px;background:linear-gradient(160deg,#2563eb,#111);border:8px solid #222;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:bold}
+.bigprice{font-size:40px;font-weight:900;background:#facc15;display:inline-block;padding:6px 18px;border-radius:14px;margin:14px 0}
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0}.spec{background:#f6f6f6;border-radius:14px;padding:14px}.spec b{display:block;font-size:19px}
+.btn{display:inline-block;background:#f97316;color:#fff;font-weight:900;padding:15px 26px;border-radius:14px;text-decoration:none;margin-right:10px}
+.btn2{background:#111}table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}
+td,th{padding:13px;border-bottom:1px solid #eee;text-align:left}th{background:#facc15}
+@media(max-width:700px){.detail{grid-template-columns:1fr}.hero h1{font-size:28px}.logo{font-size:27px}}
