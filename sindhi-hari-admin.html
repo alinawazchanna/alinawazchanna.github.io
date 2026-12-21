@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sindhi Hari — Admin Dashboard</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#eef6ee; margin:0; padding:20px; color:#17301c; }
+  .card { background:#fff; border-radius:14px; padding:20px; margin:14px auto; max-width:520px;
+          box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:#5a6b5e; font-size:14px; }
+  .num { font-size:40px; font-weight:700; color:#1b7a3e; margin:6px 0; }
+  .label { font-size:15px; color:#33473a; }
+  .note { font-size:13px; color:#7a5a00; background:#fff7dd; border-radius:8px; padding:10px; }
+  input, button { font-size:16px; padding:10px; border-radius:8px; border:1px solid #b9cdbd; }
+  button { background:#1b7a3e; color:#fff; border:none; cursor:pointer; }
+  a { color:#1b7a3e; }
+  #dash { display:none; }
+</style>
+</head>
+<body>
+
+<div class="card" id="gate">
+  <h1>سنڌي هاري — Admin</h1>
+  <p class="sub">Password likho</p>
+  <input type="password" id="pw" placeholder="Password" autocomplete="off">
+  <button onclick="unlock()">Kholo</button>
+  <p class="sub" id="err"></p>
+</div>
+
+<div id="dash">
+  <div class="card">
+    <h1>سنڌي هاري — Admin Dashboard</h1>
+    <p class="sub">Live numbers, page refresh karne par update hote hain.</p>
+  </div>
+
+  <div class="card">
+    <div class="label">Kul visits (app kitni dafa khula)</div>
+    <div class="num" id="visits">...</div>
+    <div class="sub">Har app open par +1 hota hai. v9 se shuru hua hai, purane version count nahi hote.</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Downloads</div>
+    <div class="num" id="downloads">...</div>
+    <div class="sub" id="downloadsNote"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">App version (live link par)</div>
+    <div class="num" id="version">...</div>
+    <div class="sub"><a href="https://alinawazchanna.github.io/Sindhi-Hari.apk">Sindhi-Hari.apk download link</a></div>
+  </div>
+
+  <div class="card note">
+    Note: ye password sirf aam logon se page chhupane ke liye hai, asal security nahi hai.
+    Numbers public counter se aate hain.
+  </div>
+</div>
+
+<script>
+// Halka client-side gate — asal security nahi, sirf chhupane ke liye.
+var HASH = "fb1cbcdfecffd3bdfc9d6ecee37de18b3ad274e5160289bcb7e8b908e5ba480f";
+async function unlock() {
+  var pw = document.getElementById('pw').value;
+  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
+  var hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  if (hex === HASH) {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('dash').style.display = 'block';
+    loadData();
+  } else {
+    document.getElementById('err').textContent = 'Password galat hai.';
+  }
+}
+document.getElementById('pw').addEventListener('keydown', function(e){ if(e.key==='Enter') unlock(); });
+
+async function loadData() {
+  // Visits: Abacus public counter (app har open par hit karta hai)
+  try {
+    var r = await fetch('https://abacus.jasoncameron.dev/get/sindhihari-ali-nawaz-channa/app-opens');
+    if (r.status === 404) {
+      document.getElementById('visits').textContent = '0';
+    } else {
+      var j = await r.json();
+      document.getElementById('visits').textContent = (j.value !== undefined) ? j.value : 'maloom nahi';
+    }
+  } catch (e) {
+    document.getElementById('visits').textContent = 'maloom nahi';
+  }
+
+  // Downloads: GitHub Pages file downloads ka count nahi deta.
+  // Agar kabhi GitHub Release bane to us ke asset downloads yahan aa jayenge.
+  try {
+    var rr = await fetch('https://api.github.com/repos/alinawazchanna/alinawazchanna.github.io/releases');
+    var rel = await rr.json();
+    var total = 0, assets = 0;
+    if (Array.isArray(rel)) rel.forEach(function(x){ (x.assets||[]).forEach(function(a){ total += a.download_count||0; assets++; }); });
+    if (assets > 0) {
+      document.getElementById('downloads').textContent = total;
+      document.getElementById('downloadsNote').textContent = 'GitHub Release assets se.';
+    } else {
+      document.getElementById('downloads').textContent = '—';
+      document.getElementById('downloadsNote').textContent =
+        'APK GitHub Pages par hai, GitHub is ka download count nahi deta. ' +
+        'Is liye asal downloads maloom nahi — visits wala number hi andaza hai ke kitne log app use kar rahe hain.';
+    }
+  } catch (e) {
+    document.getElementById('downloads').textContent = '—';
+    document.getElementById('downloadsNote').textContent = 'GitHub se data nahi mila.';
+  }
+
+  // Version
+  try {
+    var rv = await fetch('sindhi-hari-version.json?ts=' + Date.now());
+    var v = await rv.json();
+    document.getElementById('version').textContent = 'v' + v.versionName + ' (' + v.versionCode + ')';
+  } catch (e) {
+    document.getElementById('version').textContent = 'maloom nahi';
+  }
+}
+</script>
+</body>
+</html>
